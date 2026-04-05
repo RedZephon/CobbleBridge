@@ -1,0 +1,16 @@
+name: CobbleBridge
+version: '1.0.0'
+main: com.cobblecommons.bridge.CobbleBridge
+description: Bridge between Cobble & Commons server and MC Presence Bot
+api-version: '1.21'
+author: RedZephon
+load: POSTWORLD
+commands:
+  cobblebridge:
+    description: CobbleBridge admin command
+    usage: /cobblebridge reload
+    permission: cobblebridge.admin
+permissions:
+  cobblebridge.admin:
+    description: Access to CobbleBridge admin commands
+    default: op

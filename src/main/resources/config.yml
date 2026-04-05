@@ -1,0 +1,56 @@
+# CobbleBridge Configuration
+# Bridge between your Minecraft server and MC Presence Bot
+
+# MC Presence Bot app URL (the Node.js app)
+bot-app-url: "http://localhost:3100"
+
+# HTTP server port for this plugin (bot app calls this to read configs, send chat, etc.)
+http-port: 3101
+
+# Shared secret for authentication between plugin and bot app (change this!)
+secret: "changeme"
+
+# Virtual support bot
+virtual-player:
+  enabled: true
+  name: "CobbleBot"
+  # Chat format: {name} will be replaced with the virtual player name, {message} with the text
+  # Supports legacy & color codes: &7 = gray, &d = light purple, etc.
+  chat-format: "&d{name} &8» &7{message}"
+
+# Event forwarding - which events to send to the bot app
+events:
+  player-join: true
+  player-quit: true
+  player-chat: true
+  player-advancement: true
+  player-death: true
+  player-command: false  # disabled by default for privacy
+
+# Config reader - which plugin configs are accessible via the API
+# Set to [] to allow all, or list specific plugin names
+allowed-configs:
+  - "Lands"
+  - "UltimateShop"
+  - "AuraSkills"
+  - "AdvancedEnchantments"
+  - "ClueScrolls"
+  - "MCPets"
+  - "MythicMobs"
+  - "Shopkeepers"
+  - "CMI"
+  - "LuckPerms"
+  - "AxGraves"
+  - "NexusAuctionHouse"
+
+# Config paths to EXCLUDE from API responses (security - never expose these)
+config-blacklist-paths:
+  - "database"
+  - "mysql"
+  - "storage"
+  - "credentials"
+  - "password"
+  - "secret"
+  - "token"
+  - "api-key"
+  - "webhook"
